@@ -1,5 +1,4 @@
-// Rev10: pacchetti con i tempi precedenti (giro n, finale, timeout) e finale ritardato di RITARDO_FINALE - vedi LEGGIMI_Rev11.txt
-// ===== TX_BLU_CRONORev7_tempo_lungo - revisione incrementata (precedente: TX_BLU_CRONORev6_tempo_lungo) - vedi CAMBIAMENTI.txt =====
+// ===== TX_VERDE_CRONORev11 - pacchetti con array dei tempi scritti direttamente sulla seriale E22 (nessuna String): evita il blocco per RAM al giro 8-9 della Rev10 =====
 /*
    LoRa E22
    Write on serial to transfer a message to other device
@@ -28,7 +27,8 @@ int pinbatt = A0;
 int bootup = 1;
 int dcase = 0;
 
-LoRa_E22 e22ttl(2, 3);             // Arduino RX --> e22 TX - Arduino TX --> e22 RX
+SoftwareSerial e22ss(2, 3);  // Rev10: seriale E22 esplicita, per scrivere i pacchetti lunghi senza String
+LoRa_E22 e22ttl(&e22ss);             // Arduino RX --> e22 TX - Arduino TX --> e22 RX
 unsigned long previousMillis = 0;  // will store last time voltage was updated
 unsigned long currentMillis = 0;
 unsigned long CurrentPress = 0;
@@ -58,54 +58,58 @@ String State = Startup;          //Startup state
 unsigned long interval = 300000;  // constants won't change:
 unsigned long Delaypress = 2000;
 unsigned long DelayStop = 30000;
-String PressShow = "2530";
-String PressTime = "4534";
-String StartRace = "3533";
-String end10lap = "5534";
-String DoubleCut = "4035";
-// Rev10: ogni pacchetto porta anche i tempi precedenti, cosi' un pacchetto perso si recupera dal successivo.
-//   giro n  : codice,n,tempo_n,tempo_1,...,tempo_(n-1)      (giro 0: codice,0,0.000 come prima)
-//   finale  : codice,11,totale,tempo_1,...,tempo_10         (mandato RITARDO_FINALE ms dopo il giro 10)
-//   timeout : codice,11,totale,tempo_1,...,tempo_k          (k = giri fatti)
-unsigned long RITARDO_FINALE = 3500;  // ms tra il pacchetto del giro 10 e il finale
+String PressShow = "2520";
+String PressTime = "4524";
+String StartRace = "3523";
+String end10lap = "5524";
+String DoubleCut = "4025";
+String StopTime = "6524";
+const unsigned long RITARDO_FINALE = 3500;
 bool finalePendente = false;
 unsigned long tFinalePendente = 0;
-String StopTime = "6534";
 int Key = 0;
 int Add = 0;
-int Chan = 40;
+int Chan = 35;
 //Fine configurazione Telecomando
 
-// Rev10: pacchetto del giro n con tutti i giri precedenti
-String pacchettoGiro(int n) {
+// Rev10: i pacchetti con l'array dei tempi vengono scritti direttamente sulla seriale dell'E22, un pezzo alla volta.
+// Nessuna String e nessun buffer: con la libreria (String + copie) la RAM del Nano finiva al giro 8-9.
+void txVirgolaTempo(float v) {
   char bu[10];
-  dtostrf(tempo_flt[n], 4, 3, bu);
-  String msg = PressTime;
-  msg.concat(",");
-  msg.concat(n);
-  msg.concat(",");
-  msg.concat(bu);
-  for (int k = 1; k < n; k++) {
-    dtostrf(tempo_flt[k], 4, 3, bu);
-    msg.concat(",");
-    msg.concat(bu);
-  }
-  return msg;
+  dtostrf(v, 4, 3, bu);
+  e22ss.write(',');
+  e22ss.print(bu);
 }
 
-// Rev10: finale (quanti = 10) o timeout (quanti = giri fatti): codice,11,totale,tempo_1..tempo_quanti
-String pacchettoChiusura(String codice, int quanti) {
-  char bu[10];
-  dtostrf(tempo_flt[11], 4, 3, bu);
-  String msg = codice;
-  msg.concat(",11,");
-  msg.concat(bu);
-  for (int k = 1; k <= quanti && k <= 10; k++) {
-    dtostrf(tempo_flt[k], 4, 3, bu);
-    msg.concat(",");
-    msg.concat(bu);
-  }
-  return msg;
+void txInizio() {  // intestazione del messaggio fisso E22: indirizzo alto, basso, canale
+  e22ss.write((uint8_t)Key);
+  e22ss.write((uint8_t)Add);
+  e22ss.write((uint8_t)Chan);
+}
+
+void txFine() {  // come la libreria: attesa che il modulo trasmetta, poi pulizia buffer
+  unsigned long t = millis();
+  while (millis() - t < 120) {}
+  while (e22ss.available()) e22ss.read();
+}
+
+void inviaGiro(int n) {  // PressTime,n,t_n,t_1..t_(n-1)
+  txInizio();
+  e22ss.print(PressTime);
+  e22ss.write(',');
+  e22ss.print(n);
+  txVirgolaTempo(tempo_flt[n]);
+  for (int i = 1; i < n; i++) txVirgolaTempo(tempo_flt[i]);
+  txFine();
+}
+
+void inviaChiusura(const String &codice, int quanti) {  // codice,11,totale,t_1..t_quanti
+  txInizio();
+  e22ss.print(codice);
+  e22ss.print(",11");
+  txVirgolaTempo(tempo_flt[11]);
+  for (int i = 1; i <= quanti; i++) txVirgolaTempo(tempo_flt[i]);
+  txFine();
 }
 
 void setup() {
@@ -168,11 +172,7 @@ void loop() {
       tempo_base = millis();
       lapcounter = lapcounter + 1;
       Catturatempo(poitem, poiparz, lapcounter, tempo_base);  //balza l'indice a 1Lastpress = millis()
-      float ultimo_tempo = tempo_flt[lapcounter];
-      char bu[10];
-      dtostrf(ultimo_tempo, 4, 3, bu);  //4 is mininum width, 6 is precision
-      String msg = pacchettoGiro(lapcounter);  // Rev10: con i giri precedenti
-      ResponseStatus rs = e22ttl.sendFixedMessage(Key, Add, Chan, msg);
+      inviaGiro(lapcounter);
       tone(buzzer, 2000, 200);
       draw(3, u8x8);
       changeState = 0;
@@ -191,11 +191,7 @@ void loop() {
       float tot = CalcoloTempo(tempo_flt);
       tempo_flt[11] = tot;
       tempo_parziale[11] = (int)(tot * 100);  // per inserire il totale sulla stringa con virgole
-      float ultimo_tempo = tempo_flt[11];
-      char bu[10];
-      dtostrf(ultimo_tempo, 4, 3, bu);  //4 is mininum width, 6 is precision
-      String msg = pacchettoChiusura(StopTime, lapcounter);  // Rev10: totale e giri fatti
-      ResponseStatus rs = e22ttl.sendFixedMessage(Key, Add, Chan, msg);
+      inviaChiusura(StopTime, lapcounter);
       draw(8, u8x8);
       tempo_base = 0;
       tempo_totale = 0;
@@ -255,7 +251,7 @@ void loop() {
     if (e22ttl.available() > 1) {                      //se il lora riceve qualcosa
       Serial.println("ricevo qualcosa");               //debug
       ResponseContainer rc = e22ttl.receiveMessage();  // Receive message
-      finalePendente = false;                          // Rev10: un comando dal Teensy annulla il finale in attesa
+      finalePendente = false;
       State = rc.data;                                 //Assign incoming data on TxData variable
       Serial.println("Nuovo stato");                   //debug
       Serial.println(State);                           //debug
@@ -275,13 +271,9 @@ void loop() {
       Lastpress = millis();
       lapcounter = lapcounter + 1;
       Catturatempo(poitem, poiparz, lapcounter, tempo_base);  //balza l'indice a 1Lastpress = millis()
-      float ultimo_tempo = tempo_flt[lapcounter];
-      char bu[10];
-      dtostrf(ultimo_tempo, 4, 3, bu);  //4 is mininum width, 6 is precision
-      String msg = pacchettoGiro(lapcounter);  // Rev10: con i giri precedenti
       Lastpress = millis();
       draw(3, u8x8);
-      ResponseStatus rs = e22ttl.sendFixedMessage(Key, Add, Chan, msg);
+      inviaGiro(lapcounter);
       tone(buzzer, 2000, 200);
       Serial.println("invio");  //debug
     }
@@ -291,19 +283,16 @@ void loop() {
       float tot = CalcoloTempo(tempo_flt);
       tempo_flt[11] = tot;
       tempo_parziale[11] = (int)(tot * 100);  // per inserire il totale sulla stringa con virgole
-      float ultimo_tempo = tempo_flt[11];
-      char bu[10];
-      dtostrf(ultimo_tempo, 4, 3, bu);  //4 is mininum width, 6 is precision
-      finalePendente = true;  // Rev10: il finale parte RITARDO_FINALE ms dopo, con tutti i tempi
+      finalePendente = true;
       tFinalePendente = millis();
       State = end10lap;
       draw(4, u8x8);
       lapcounter = -1;
       previousMillis = millis();
     }
-    if (finalePendente && (millis() - tFinalePendente) >= RITARDO_FINALE) {  // Rev10
+    if (finalePendente && millis() - tFinalePendente >= RITARDO_FINALE) {
       finalePendente = false;
-      ResponseStatus rs = e22ttl.sendFixedMessage(Key, Add, Chan, pacchettoChiusura(end10lap, 10));
+      inviaChiusura(end10lap, 10);
     }
   }
 }

@@ -1,0 +1,20 @@
+CRONO TX Rev11 - correzione del blocco al giro 8
+
+PROBLEMA (Rev10)
+Il pacchetto con l'array dei tempi cresce di 6 caratteri a ogni giro. La Rev10 lo costruiva con String
+e la libreria E22 ne faceva altre copie: circa 5 byte di RAM per carattere. Il Nano ha 2 KB di RAM
+e al giro 8-9 la memoria finiva: il crono si bloccava.
+
+CORREZIONE (Rev11)
+- Il pacchetto non viene piu costruito in memoria: viene scritto un pezzo alla volta direttamente
+  sulla seriale dell'E22 (indirizzo, canale, codice, giro, tempi).
+- Il formato dei pacchetti e IDENTICO alla Rev10, quindi Teensy Rev11 e il resto non cambiano.
+- Attesa dopo l'invio (120 ms) e pulizia del buffer: come faceva la libreria.
+
+PROVA (emulatore ATmega328P, non hardware)
+- Rev10: la memoria libera cala di ~30 byte a giro, va sotto zero al giro 9 e il processore va in crash.
+- Rev11: la memoria libera resta stabile (~285 byte liberi) per tutti e 10 i giri, finale compreso.
+- Pacchetti letti sul pin TX dell'E22: giro 9 = 63 byte, giro 10 = 70 byte, finale = 77 byte.
+- Timeout dopo 4 giri: pacchetto 6534,11,totale,t1..t4 corretto.
+
+DA CARICARE: TX_ROSSO_CRONORev11, TX_VERDE_CRONORev11, TX_BLU_CRONORev11 (sostituiscono le Rev10).
