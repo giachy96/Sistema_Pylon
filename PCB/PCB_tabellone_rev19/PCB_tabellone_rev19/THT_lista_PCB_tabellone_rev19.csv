@@ -1,0 +1,24 @@
+﻿Categoria;Qtà;Componente;Riferimenti;Note
+Alimentazione;2;Morsetto Würth REDCUBE 74650174;J20 (+12V IN), J21 (GND IN);alta corrente
+Alimentazione;5;Portafusibile ATO a lama (Littelfuse/Pudenz 2 pin);F1,F2,F3,F4,F5;
+Alimentazione;4;Fusibile ATO 3 A;F1,F2,F3,F5;
+Alimentazione;1;Fusibile ATO 5 A;F4;
+Alimentazione;1;Elettrolitico 2200 µF 25 V, D12,5 passo 5;C20;
+Alimentazione;1;Elettrolitico 1000 µF 25 V, D12,5 passo 5;C21;
+Alimentazione;1;Elettrolitico 470 µF 10 V, D10 passo 5;C24;
+Alimentazione;1;Elettrolitico 220 µF 25 V, D8 passo 3,5;C23;
+Connettori;13;Morsettiera Phoenix MKDS 3/2-5,08, 2 poli, passo 5,08;J1-J9 pali, J10 sirena, J11-J13 spare;
+Connettori;1;IDC 2x8 maschio passo 2,54;JDMD;pannello DMD HUB12
+Connettori;1;USB-A Molex 67643 orizzontale;J41;cavo verso micro-USB del Teensy
+Moduli;1;Teensy 4.1;UTEENSY;
+Zoccoli;2;Strip femmina 1x24 passo 2,54;UTEENSY;pad sul fondo non collegate
+Moduli;1;Arduino Mega 2560;UMEGA;
+Zoccoli;1;Header passo 2,54, 92 contatti, layout shield Mega;UMEGA;verificare maschio/femmina in base al montaggio
+Moduli;7;Arduino Nano;N1-N7;
+Zoccoli;14;Strip femmina 1x15 passo 2,54;N1-N7;2 per Nano
+Moduli;8;E220-900T22D;RF1-RF8;
+Zoccoli;8;Strip femmina 1x7 passo 2,54;RF1-RF8;
+Moduli;8;Antenna SMA 868/915 MHz;RF1-RF8;
+A mano (non THT);1;Selettore rotativo MCRM3HAF-16R-V-B;SW40;
+A mano (non THT);1;Portapila Keystone 3034 + pila ML2032;BT20;
+Esterno;1;Fusibile 10 A a monte della PCB;-;fuori scheda
