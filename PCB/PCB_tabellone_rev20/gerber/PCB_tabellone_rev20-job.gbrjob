@@ -5,12 +5,12 @@
       "Application": "Pcbnew",
       "Version": "10.0.5"
     },
-    "CreationDate": "2026-12-09T21:49:42+01:00"
+    "CreationDate": "2026-12-09T22:38:22+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
-      "Name": "PCB_tabellone_rev19",
-      "GUID": "70796c6f-6e5f-4763-9139-2e6b69636164",
+      "Name": "PCB_tabellone_rev20",
+      "GUID": "70796c6f-6e5f-4763-9230-2e6b69636164",
       "Revision": "rev?"
     },
     "Size": {
@@ -34,47 +34,47 @@
   ],
   "FilesAttributes": [
     {
-      "Path": "PCB_tabellone_rev19-F_Cu.gbr",
+      "Path": "PCB_tabellone_rev20-F_Cu.gbr",
       "FileFunction": "Copper,L1,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "PCB_tabellone_rev19-B_Cu.gbr",
+      "Path": "PCB_tabellone_rev20-B_Cu.gbr",
       "FileFunction": "Copper,L2,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "PCB_tabellone_rev19-F_Paste.gbr",
+      "Path": "PCB_tabellone_rev20-F_Paste.gbr",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "PCB_tabellone_rev19-B_Paste.gbr",
+      "Path": "PCB_tabellone_rev20-B_Paste.gbr",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "PCB_tabellone_rev19-F_Silkscreen.gbr",
+      "Path": "PCB_tabellone_rev20-F_Silkscreen.gbr",
       "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "PCB_tabellone_rev19-B_Silkscreen.gbr",
+      "Path": "PCB_tabellone_rev20-B_Silkscreen.gbr",
       "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "PCB_tabellone_rev19-F_Mask.gbr",
+      "Path": "PCB_tabellone_rev20-F_Mask.gbr",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "PCB_tabellone_rev19-B_Mask.gbr",
+      "Path": "PCB_tabellone_rev20-B_Mask.gbr",
       "FileFunction": "SolderMask,Bot",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "PCB_tabellone_rev19-Edge_Cuts.gbr",
+      "Path": "PCB_tabellone_rev20-Edge_Cuts.gbr",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
     }
