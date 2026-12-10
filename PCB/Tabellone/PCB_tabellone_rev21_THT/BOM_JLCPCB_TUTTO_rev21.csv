@@ -1,0 +1,55 @@
+﻿Comment,Designator,Footprint,LCSC Part #,Manufacturer,MPN,Stato MPN
+ML2032 3V,BT20,BatteryHolder_Keystone_3034_1x20mm,,Keystone,3034,Probabile - controllare
+2200uF 25V,C20,CP_Radial_D12.5mm_P5.00mm,,Panasonic,"EEU-FR1E222 (D16) / EEU-FC1C222 (16V, D12.5)",Generico - scegliere
+1000uF 25V,C21,CP_Radial_D12.5mm_P5.00mm,,Panasonic,EEU-FR1E102,Probabile - controllare
+100nF,"C22,C30,C31,C43,C45,C46,C47,C60,C61,C62,C102,C104,C106,C108,C110,C112,C114,C116,C118,C120,C122,C124,C126,C128,C130,C132",C_Disc_D5.0mm_W2.5mm_P2.50mm,,TDK,FA28X7R1H104KNU00,Probabile - controllare
+220uF 25V,C23,CP_Radial_D8.0mm_P3.50mm,,Panasonic,EEU-FR1E221,Probabile - controllare
+470uF 10V,C24,CP_Radial_D10.0mm_P5.00mm,,Panasonic,EEU-FR1C471,Probabile - controllare
+10uF,"C25,C48,C49,C51,C103,C107,C111,C115,C119,C123,C127,C131",CP_Radial_D5.0mm_P2.00mm,,Panasonic,EEU-FR1V100,Probabile - controllare
+22uF,"C26,C101,C105,C109,C113,C117,C121,C125,C129",CP_Radial_D5.0mm_P2.00mm,,Panasonic,EEU-FR1E220,Probabile - controllare
+4u7,"C40,C50",CP_Radial_D5.0mm_P2.00mm,,Panasonic,EEU-FR1V4R7,Probabile - controllare
+1uF,C44,CP_Radial_D5.0mm_P2.00mm,,Panasonic,EEU-FR1V1R0,Probabile - controllare
+SS34 flyback,"D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12,D13",D_DO-201AD_P5.08mm_Vertical_KathodeUp,,Vishay / ST,1N5822,Probabile - controllare
+P6KE15A TVS,D20,D_DO-15_P5.08mm_Vertical_KathodeUp,,Littelfuse,P6KE15A,Probabile - controllare
+SS34,D21,D_DO-201AD_P5.08mm_Vertical_KathodeUp,,Vishay / ST,1N5822,Probabile - controllare
+BAT43,D22,D_DO-35_SOD27_P2.54mm_Vertical_KathodeUp,,Vishay / ST,BAT43,Probabile - controllare
+BZX55C12 zener 12V,D23,D_DO-35_SOD27_P2.54mm_Vertical_KathodeUp,,Vishay,BZX55C12,Probabile - controllare
+SS34 (anti-ritorno 5V),D30,D_DO-201AD_P5.08mm_Vertical_KathodeUp,,Vishay / ST,1N5822,Probabile - controllare
+Diodo Schottky 1A 40V DO-41,"D41,D42,D43,D44,D45,D46,D47",D_DO-41_SOD81_P2.54mm_Vertical_KathodeUp,,Vishay / ST,1N5819,Probabile - controllare
+Diodo Schottky 3A 30V DO-201AD,D48,D_DO-201AD_P5.08mm_Vertical_KathodeUp,,Diotec / Taiwan Semi,SB330,Probabile - controllare
+Fusibile ATO 3A + portafusibile PCB Littelfuse 178.6164.0001,"F1,F2,F3,F5",Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin,,Littelfuse,0297003.WXNV,Probabile - controllare
+5A ATO G4,F4,Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin,,Littelfuse,0297005.WXNV,Probabile - controllare
+PTC 500mA radiale,F6,Fuse_Bourns_MF-RHT050,,Bourns,"MF-RHT050 (serie MF-RHT, controllare suffisso)",Generico - scegliere
+"Morsetto a vite 2 poli passo 5.08, MKDS 3/2-5,08","J1,J2,J3,J4,J5,J6,J7,J8,J9,J10,J11,J12,J13",TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal,,Phoenix Contact,1711725,Verificato
+Morsetto REDCUBE THR M4,"J20,J21",Wuerth_REDCUBE-THR_WP-THRBU_74650174_THR,,Wurth Elektronik,74650174,Verificato
+USB-C,J40,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948,Korean Hroparts,TYPE-C-31-M-12,Verificato
+Connettore USB-A femmina orizzontale THT,J41,USB_A_Molex_67643_Horizontal,,Molex,67643-3910,Probabile - controllare
+Pannello DMD HUB12 (IDC 2x8),JDMD,IDC-Header_2x08_P2.54mm_Vertical,,3M,2516-6002UB,Generico - scegliere
+33uH 4A,L20,L_Radial_D12.0mm_P5.00mm_Fastron_11P,,Fastron,09HCP-330M-50,Probabile - controllare
+stato,"LED1,LED2,LED3,LED4,LED5,LED6,LED7,LED8,LED9,LED10,LED11,LED12,LED13",LED_D3.0mm,,Kingbright,WP710A10GD,Generico - scegliere
+Arduino Nano,"N1,N2,N3,N4,N5,N6,N7",Arduino_Nano,,Arduino,A000005,Probabile - controllare
+IRLU024N (55V 17A TO-251),"Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q13",TO-251-3_Vertical,,Infineon,IRLU024NPBF,Probabile - controllare
+IRF4905 P-MOS 55V 74A,Q20,TO-220-3_Vertical,,Infineon,IRF4905PBF,Probabile - controllare
+100R,"R1,R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R13",R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal,,Yageo,MFR-12FRF52-100R,Probabile - controllare
+1k,"R1A,R2A,R3A,R4A,R5A,R6A,R7A,R8A,R90",R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal,,Yageo,MFR-12FRF52-1K,Probabile - controllare
+2k,"R1B,R2B,R3B,R4B,R5B,R6B,R7B,R8B",R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal,,Yageo,MFR-12FRF52-2K,Probabile - controllare
+10k,"R1C,R1D,R2C,R2D,R3C,R3D,R4C,R4D,R5C,R5D,R6C,R6D,R7C,R7D,R8C,R8D,R42,R43,R44,R45,R91",R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal,,Yageo,MFR-12FRF52-10K,Probabile - controllare
+4k7,"R1E,R1F,R2E,R2F,R3E,R3F,R4E,R4F,R5E,R5F,R6E,R6F,R7E,R7F,R8E,R8F",R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal,,Yageo,MFR-12FRF52-4K7,Probabile - controllare
+100k,"R14,R15,R16,R17,R18,R19,R20,R21,R22,R23,R24,R25,R26",R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal,,Yageo,MFR-12FRF52-100K,Probabile - controllare
+2k2,"R27,R28,R29,R30,R31,R32,R33,R34,R35,R36,R37,R38,R39",R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal,,Yageo,MFR-12FRF52-2K2,Probabile - controllare
+5k1,"R40,R41",R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal,,Yageo,MFR-12FRF52-5K1,Probabile - controllare
+0R,"R201,R202,R203,R204,R205,R206,R207,R208,R209,R210,R211,R212,R213,R214,R215,R216,R217,R218,R219,R220,R221,R222,R223,R224,R225,R226,R227,R228,R229,R230,R231,R232,R233,R234,R235,R236,R237,R238,R239,R240,R241,R242,R243,R244,R245,R246,R247,R248,R301,R302,R303,R304,R305,R306,R307,R308,R309,R310,R311,R312,R313,R314,R315,R316,R317,R318,R319,R320,R321,R322,R323,R324",R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical,,Yageo,CFR-25JB-52-0R,Probabile - controllare
+E220-900T22D,"RF1,RF2,RF3,RF4,RF5,RF6,RF7,RF8",E220-900T22D_Socket,,EBYTE,E220-900T22D,Probabile - controllare
+E220 M0/M1 (ON = livello alto),"SW1,SW2,SW3,SW4,SW5,SW6,SW7,SW8",SW_DIP_SPSTx02_Slide_9.78x7.26mm_W7.62mm_P2.54mm,,CTS,206-2,Generico - scegliere
+Selettore rotativo esadecimale SMD,SW40,MCRM3HAF-16R-V-B,,Multicomp Pro,MCRM3HAF-16R-V-B,Verificato
+LM2596T-5.0,U20,TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical,,Texas Instruments,LM2596T-5.0/NOPB,Probabile - controllare
+LD1117V33,U21,TO-220-3_Vertical,,STMicroelectronics,LD1117V33,Probabile - controllare
+74LVC244,U30,SOIC-20W_7.5x12.8mm_P1.27mm,C507250,Texas Instruments,SN74LVC244ADWR,Verificato
+74HCT244,U31,DIP-20_W7.62mm,,Texas Instruments,CD74HCT244E,Probabile - controllare
+USBLC6-2SC6,"U40,U46",SOT-23-6,,STMicroelectronics,USBLC6-2SC6,Verificato
+CH334R,U41,QSOP-16_3.9x4.9mm_P0.635mm,C4154405,WCH,CH334R,Verificato
+CH340C,U42,SOIC-16_3.9x9.9mm_P1.27mm,C84681,WCH,CH340C,Verificato
+Multiplexer analogico 8:1 DIP-16,"U43,U44,U45",DIP-16_W7.62mm,,Texas Instruments,CD74HC4051E,Verificato
+Arduino Mega 2560 Rev3 + connettori femmina per shield,UMEGA,Arduino_Mega2560_R3_Shield,,Arduino,A000067,Probabile - controllare
+Teensy 4.1 (zoccolo),UTEENSY,Teensy41,,PJRC,TEENSY41,Probabile - controllare
+12 MHz 12-20pF,Y40,Crystal_HC49-U-3Pin_Vertical,,ECS,ECS-120-20-4X,Generico - scegliere
