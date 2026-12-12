@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "pylon")(type "KiCad")(uri "${KIPRJMOD}/pylon.pretty")(options "")(descr "Footprint Sistema Pylon"))
+)

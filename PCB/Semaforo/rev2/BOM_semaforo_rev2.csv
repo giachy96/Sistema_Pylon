@@ -1,4 +1,4 @@
-﻿Valore (schema);Descrizione;Footprint PCB;Qtà;Riferimenti;Produttore;MPN;Stato MPN;LCSC (SMD);Note
+Valore (schema);Descrizione;Footprint PCB;Qtà;Riferimenti;Produttore;MPN;Stato MPN;LCSC (SMD);Note
 2200uF 25V;Elettrolitico radiale 2200uF D12.5 P5 - ATTENZIONE: 25V standard e D16, controllare ingombro;CP_Radial_D12.5mm_P5.00mm;1;C20;Panasonic;EEU-FR1E222 (D16) / EEU-FC1C222 (16V, D12.5);Generico - scegliere;;
 1000uF 25V;Elettrolitico radiale 1000uF 25V D12.5 P5;CP_Radial_D12.5mm_P5.00mm;1;C21;Panasonic;EEU-FR1E102;Probabile - controllare;;
 100nF;Condensatore ceramico radiale 100nF 50V X7R, passo 2.5;C_Disc_D5.0mm_W2.5mm_P2.50mm;16;C22 C45 C46 C47 C60 C61 C62 C102 C104 C106 C108 C110 C112 C114 C116 C141;TDK;FA28X7R1H104KNU00;Probabile - controllare;;
@@ -16,8 +16,8 @@ P6KE6.8A TVS 5V;TVS 600W 6.8V DO-15;D_DO-15_P5.08mm_Vertical_KathodeUp;1;D24;Lit
 1N5819 (isola il 5V del Mega dall USB) / 1N5819 (isola il 5V;Diodo Schottky 1A 40V DO-41;D_DO-41_SOD81_P2.54mm_Vertical_KathodeUp;4;D41 D42 D43 D44;onsemi / Vishay;1N5819;Probabile - controllare;;
 1A ATO (solo logica);Fusibile ATO 1A + portafusibile PCB (come F1-F5 tabellone);Fuseholder_Blade_ATO_Littelfuse_Pudenz_2_Pin;1;F1;Littelfuse;0297001.WXNV;Probabile - controllare;;
 Ferrite 600R@100MHz 1A (filtro 3,3 V radio);Ferrite assiale 600R@100MHz 1A (montata al posto di una resistenza 0204);R_Axial_DIN0204_L3.6mm_D1.6mm_P5.08mm_Horizontal;1;FB1;da scegliere;—;Da assegnare;;"Nessun MPN assegnato: serve una perla assiale THT; in alternativa ponticello 0R e filtro con C141/C140"
-+12V IN logica (morsetto MKDS 5,08) / LAMPADA_BLU / LAMPADA_;Morsetto a vite 2 poli passo 5.08, MKDS 3/2-5,08;TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal;7;J1 J2 J3 J4 J5 J6 J20;Phoenix Contact;1711725;Verificato;;
-GND IN e ritorno lampade (morsetto alta corrente);Morsetto REDCUBE THR M4 (con vite);Wuerth_REDCUBE-THR_WP-THRBU_74650174_THR;1;J21;Wurth Elektronik;74650174;Verificato;;
+LAMPADA_BLU / LAMPADA_ROSSO / LAMPADA_VERDE / SPARE1 / SPARE;Morsetto a vite 2 poli passo 5.08, MKDS 3/2-5,08;TerminalBlock_Phoenix_MKDS-3-2-5.08_1x02_P5.08mm_Horizontal;6;J1 J2 J3 J4 J5 J6;Phoenix Contact;1711725;Verificato;;
++12V IN logica (morsetto alta corrente) / GND IN e ritorno l;Morsetto REDCUBE THR M4 (con vite);Wuerth_REDCUBE-THR_WP-THRBU_74650174_THR;2;J20 J21;Wurth Elektronik;74650174;Verificato;;
 USB-C;Connettore USB-C (SMD, assemblato JLC);USB_C_Receptacle_HRO_TYPE-C-31-M-12;1;J40;Korean Hroparts;TYPE-C-31-M-12;Verificato;C165948;
 33uH 4A;Induttore radiale 33uH 3.1A, passo 5;L_Radial_D12.0mm_P5.00mm_Fastron_11P;1;L20;Fastron;09HCP-330M-50;Probabile - controllare;;
 stato (acceso = canale attivo);LED 3mm (colore a scelta, es. verde);LED_D3.0mm;6;LED1 LED2 LED3 LED4 LED5 LED6;Kingbright;WP710A10GD;Generico - scegliere;;
